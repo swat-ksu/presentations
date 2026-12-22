@@ -47,21 +47,17 @@ Here's how to get started:
   cd presentations/
 
   # 3. make a copy of the template folder for your presentation.
-  #    (replace <YOUR_PRES_NAME> with a name for your presentation)
   cp template/ <YOUR_PRES_NAME> -r
 
-  # 4. start editing <YOUR_PRES_NAME>/main.typ in your favorite ide.
-  #    make sure to update the relevant information like the title,
-  #    subtitle, authors, etc.
+  # 4. start editing <YOUR_PRES_NAME>/main.typ in your favorite ide. make
+  #    sure to set the relevant information like the title, authors, etc.
   ```,
   number-enabled: false,
 )
 
 == Starter template content
 
-#v(0.5em)
-
-#raw(read("../template/main.typ"), lang: "typst", block: true)
+#text(size: 0.85em, raw(read("../template/main.typ"), lang: "typst", block: true))
 
 = Helpful References
 
@@ -155,7 +151,7 @@ Keep both headings visible; reveal one item left, then one right:
   #uncover("7-")[- Keep everyone on the same page.]
 ]
 
-#v(3em)
+#v(2em)
 
 Use `#pause` to reveal content step by step.
 
@@ -218,10 +214,9 @@ Therefore, $sqrt(2)$ is irrational. #h(1fr) #text(font: "New Computer Modern Mat
 Expand the exponential, then collect its real and imaginary terms:
 
 $
-  e^(i x) & = sum_(n=0)^infinity frac((i x)^n, n!) \
-    pause & = 1 + i x - frac(x^2, 2!) - i frac(x^3, 3!) + frac(x^4, 4!) + dots.c \
-    pause & = (1 - frac(x^2, 2!) + frac(x^4, 4!) - dots.c) + i (x - frac(x^3, 3!) + dots.c) \
-    pause & = cos x + i sin x
+  e^(i x) = sum_(n=0)^infinity (i x)^n/(n!) pause & = 1 + i x - x^2/(2!) - i x^3/(3!) + x^4/(4!) + dots.c \
+                                            pause & = (1 - x^2/(2!) + x^4/(4!) - dots.c) + i (x - x^3/(3!) + dots.c) \
+                                            pause & = cos x + i sin x
 $
 
 #pause
@@ -232,7 +227,7 @@ $ e^(i pi) = -1 + i dot 0 = -1 $
 
 #pause
 
-Therefore, $ e^(i pi) + 1 = 0 $
+Therefore, $ e^(i pi) + 1 = 0. $
 
 == Emphasize a message
 
