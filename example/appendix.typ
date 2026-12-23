@@ -88,7 +88,7 @@ seriously.
 == The art of remainders
 
 #figure(
-  fletcher-diagram(
+  scale(78%, fletcher-diagram(
     node-stroke: 1pt,
     node-inset: 0.8em,
     spacing: 2em,
@@ -133,15 +133,18 @@ seriously.
         extrude: (0, 2),
       )
     },
-  ),
+  )),
   caption: [A problem made smaller until it disappears],
   alt: "The Euclidean algorithm solves a problem by repeatedly making it smaller until there's nothing left to worry about.",
+  gap: -0.8em,
 )
 
 == A minor correction
 
+#v(-0.8em)
+
 #figure(
-  ```diff
+  text(size: 0.95em, ```diff
   --- a/search.py
   +++ b/search.py
   @@ -3,8 +3,8 @@ def binary_search(xs, target):
@@ -157,15 +160,18 @@ seriously.
            else:
                hi = mid - 1
        return -1
-  ```,
+  ```),
   caption: [A minor correction to a potentially infinite problem.],
   alt: "A tiny off-by-one error can cause an algorithm to loop indefinitely, despite the seemingly trivial fix.",
+  gap: 0.2em,
 )
 
 == Experimental conditions
 
+#v(-0.4em)
+
 #figure(
-  ```toml
+  text(size: 0.86em, ```toml
   [experiment]
   name = "reproducibility-study"
   seed = 42
@@ -182,9 +188,10 @@ seriously.
   include_failed_runs = false
 
   # Conclusions may vary.
-  ```,
+  ```),
   caption: [Reproducibility begins with carefully chosen assumptions],
   alt: "The configuration claims reproducibility while quietly excluding failed runs and assuming favorable conditions.",
+  gap: 0.4em,
 )
 
 == Circuit with a memory
@@ -252,6 +259,8 @@ seriously.
 
 == Collatz conjecture
 
+#v(-0.4em)
+
 #figure(
   ```ocaml
   (* No counterexamples so far. *)
@@ -274,6 +283,8 @@ seriously.
 )
 
 == A tiny symbolic differentiator
+
+#v(-0.4em)
 
 #figure(
   ```scm
