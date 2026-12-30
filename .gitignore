@@ -1,3 +1,8 @@
 # ignore all pdf and html artifacts
 **.pdf
 **.html
+notes.txt
+/notes
+
+# generated presentations
+/dist/

@@ -1,0 +1,57 @@
+name: Export Powerpoints
+
+on:
+  push:
+    branches:
+      - "**" # build for any branch being pushed
+    paths:
+      - "**/src.pptx"
+      - "scripts/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NERD_FONTS_VERSION: v3.4.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install Python dependencies
+        run: python -m pip install -r scripts/requirements.txt
+
+      # download the JetBrainsMono tar, unpack into fonts, update the font cache for use by LibreOffice
+      - name: Install LibreOffice and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-impress fonts-liberation fontconfig
+          mkdir -p ~/.local/share/fonts
+          curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/download/${NERD_FONTS_VERSION}/JetBrainsMono.tar.xz" \
+            | tar -xJ -C ~/.local/share/fonts
+          fc-cache -f
+
+      - name: Build PPTX
+        run: python scripts/update-pptx-metadata.py
+
+      - name: Export ODP and PDF
+        run: |
+          soffice --headless --convert-to odp --outdir dist dist/*.pptx
+          soffice --headless --convert-to pdf --outdir dist dist/*.pptx
+
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: presentations
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14 # two weeks to download the pdf/odp from the job page
